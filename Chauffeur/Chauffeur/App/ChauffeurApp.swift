@@ -10,6 +10,8 @@ import SwiftData
 
 @main
 struct ChauffeurApp: App {
+    private let dependencies = AppDependencies.live()
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Trip.self,
@@ -25,7 +27,7 @@ struct ChauffeurApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(dependencies: dependencies)
         }
         .modelContainer(sharedModelContainer)
     }
