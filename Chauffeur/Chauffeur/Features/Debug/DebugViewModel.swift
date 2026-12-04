@@ -16,7 +16,7 @@ final class DebugViewModel {
     private(set) var peakZ = 0.0
     private(set) var peakTotal = 0.0
     private(set) var sampleRate = 0.0
-    private(set) var isRunning = true
+    private(set) var isRunning = false
 
     private let motion: any MotionProviding
     private var recentTimestamps: [TimeInterval] = []
