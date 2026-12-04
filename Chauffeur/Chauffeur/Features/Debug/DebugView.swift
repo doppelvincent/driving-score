@@ -66,7 +66,6 @@ struct DebugView: View {
             }
             Text(now.map { String(format: "%+.2f G", $0) } ?? "–")
                 .font(.title3)
-                .foregroundStyle(now ?? 0 >= 0 ? Color.green : Color.red)
             Text(String(format: "%.2f G", peak))
                 .font(.title3)
         }
