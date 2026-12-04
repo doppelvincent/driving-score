@@ -1,5 +1,5 @@
 //
-//  Item.swift
+//  Trip.swift
 //  Chauffeur
 //
 //  Created by Vincent Vincent - JobRad on 04.12.26.
@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 
 @Model
-final class Item {
+final class Trip {
     var timestamp: Date
     
     init(timestamp: Date) {
