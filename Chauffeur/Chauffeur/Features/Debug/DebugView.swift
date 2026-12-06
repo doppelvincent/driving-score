@@ -5,6 +5,7 @@
 //  Created by Vincent Vincent - JobRad on 04.12.26.
 //
 
+import Charts
 import SwiftUI
 
 struct DebugView: View {
@@ -19,34 +20,39 @@ struct DebugView: View {
             VStack(spacing: 28) {
                 VStack {
                     LabeledContent("Status", value: viewModel.status)
-                    LabeledContent("Rate", value: "\(Int(viewModel.sampleRate.rounded())) Hz")
+                    LabeledContent(
+                        "Rate",
+                        value: "\(Int(viewModel.sampleRate.rounded())) Hz"
+                    )
                 }
 
-                Grid(alignment: .trailing, horizontalSpacing: 24, verticalSpacing: 12) {
-                    GridRow {
-                        Text("Axis").gridColumnAlignment(.leading)
-                        Text("Now")
-                        Text("Peak")
-                    }
-                    .foregroundStyle(.secondary)
-                    Divider()
-                    row("X", hint: "left / right", now: viewModel.latest?.x, peak: viewModel.peakX)
-                    row("Y", hint: "bottom / top", now: viewModel.latest?.y, peak: viewModel.peakY)
-                    row("Z", hint: "back / front", now: viewModel.latest?.z, peak: viewModel.peakZ)
-                    Divider()
-                    row("Total", hint: "any direction", now: viewModel.latest?.magnitude, peak: viewModel.peakTotal)
-                }
+                ChartView(
+                    x: viewModel.latest?.x ?? 0.0,
+                    y: viewModel.latest?.y ?? 0.0,
+                    z: viewModel.latest?.z ?? 0.0,
+                    thresholdX: viewModel.peakX,
+                    thresholdY: viewModel.peakY,
+                    thresholdZ: viewModel.peakZ,
+                )
 
                 if let sample = viewModel.latest {
                     LabeledContent("Gravity") {
-                        Text(String(format: "x %.2f  y %.2f  z %.2f",
-                                    sample.gravityX, sample.gravityY, sample.gravityZ))
+                        Text(
+                            String(
+                                format: "x %.2f  y %.2f  z %.2f",
+                                sample.gravityX,
+                                sample.gravityY,
+                                sample.gravityZ
+                            )
+                        )
                     }
                 }
 
                 HStack(spacing: 16) {
-                    Button(viewModel.isRunning ? "Stop" : "Start") { viewModel.toggleRunning() }
-                        .buttonStyle(.borderedProminent)
+                    Button(viewModel.isRunning ? "Stop" : "Start") {
+                        viewModel.toggleRunning()
+                    }
+                    .buttonStyle(.borderedProminent)
                     Button("Reset peaks") { viewModel.resetPeaks() }
                         .buttonStyle(.bordered)
                 }
@@ -58,7 +64,9 @@ struct DebugView: View {
         .task(id: viewModel.isRunning) { await viewModel.start() }
     }
 
-    private func row(_ axis: String, hint: String, now: Double?, peak: Double) -> some View {
+    private func row(_ axis: String, hint: String, now: Double?, peak: Double)
+        -> some View
+    {
         GridRow {
             VStack(alignment: .leading) {
                 Text(axis).font(.headline)
