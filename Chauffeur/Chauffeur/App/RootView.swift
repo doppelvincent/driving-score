@@ -10,6 +10,7 @@ import SwiftUI
 
 struct RootView: View {
     let dependencies: AppDependencies
+    @AppStorage(SettingsKey.showDebugTab) private var showDebugTab = false
 
     var body: some View {
         TabView {
@@ -18,16 +19,16 @@ struct RootView: View {
             }
 
             Tab("History", systemImage: "clock.arrow.circlepath") {
-                Text("Drive screen")  // later: HistoryView
+                HistoryView()
             }
 
-            #if DEBUG
+            if showDebugTab {
                 Tab("Debug", systemImage: "ladybug") {
                     DebugView(
                         viewModel: DebugViewModel(motion: dependencies.motion)
                     )
                 }
-            #endif
+            }
         }
     }
 }
